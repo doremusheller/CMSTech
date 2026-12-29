@@ -1,0 +1,30 @@
+/* Ghetto Wookie fictional edit targets inside the CMS Tech SmartWeb product. */
+:root{
+ --bg:#080807;--panel:#191610;--line:#53422a;--gold:#d5ab5e;
+ --lilac:#efa94b;--aqua:#ffa344;--cream:#f6f3eb;--muted:#c3b8a8;
+}
+html{color-scheme:dark}
+body{background:radial-gradient(ellipse at 70% 0,rgba(190,119,39,.15),transparent 60%),#080807}
+body:before{background-image:radial-gradient(#d5ab5e 1px,transparent 1px),radial-gradient(#cba66b 1px,transparent 1px);opacity:.14}
+.shell{max-width:1200px;padding:20px clamp(16px,4vw,48px) 58px}
+.mast{gap:16px;flex-wrap:wrap;border-color:rgba(213,171,94,.25)}
+.brand{font:750 14px/1.2 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:none}
+.brand small{display:block;color:#bfb4a3;font:600 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em;margin-top:4px}
+.mark{width:47px;height:47px;border-radius:11px;border-color:var(--gold);font-size:12px;letter-spacing:0}
+.tag{color:#f2c879;border-color:#826335;background:#211a11;text-transform:none;letter-spacing:.02em;font-size:12px}
+.tag:hover{background:#342617}
+.member{padding-top:26px}
+.member-hero{background:linear-gradient(130deg,#252014,#0f0e0c);border-color:#60452b}
+.member-copy{padding:clamp(28px,4vw,48px)}
+.member-copy h1{font:750 clamp(42px,6vw,78px)/1.02 Inter,system-ui,sans-serif;letter-spacing:-.055em;color:#fff}
+.member-copy .role{color:#f0bd6c}
+.member-copy p{color:#d0c6b6}
+.eyebrow,.signal{color:#e5b964}
+.hero-image{background:radial-gradient(ellipse at center,rgba(158,108,39,.18),transparent 72%);object-fit:contain;object-position:center bottom;padding:8px}
+.panel{background:#171510;border-color:#55432b}
+.panel h2{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px)}
+.fact{border-color:#50422d}
+.fact label{color:#c9b8a1}
+.foot{color:#a69881;text-transform:none;letter-spacing:.02em}
+@media(max-width:800px){.member-hero{grid-template-columns:1fr}.hero-image{max-height:440px;min-height:270px;object-fit:contain}.member-copy{padding:28px}}
+@media(max-width:520px){.member-copy h1{font-size:clamp(38px,10vw,56px)}.mast{align-items:center;flex-direction:row}.brand{font-size:12px}.hero-image{min-height:240px}}

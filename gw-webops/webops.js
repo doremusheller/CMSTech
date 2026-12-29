@@ -9,8 +9,8 @@
   const msg=x=>$("voiceStatus").textContent=x;
 
   const busyLines=[
-    ["Shag’s web team is shaping the preview.","Reading the current page and preserving everything you did not ask to change."],
-    ["Threading in your direction.","Building the proposed revision without touching the published site."],
+    ["CMS Tech is preparing the preview.","Reading the current page and preserving everything you did not ask to change."],
+    ["Applying your instructions.","Building the proposed revision without touching the published site."],
     ["Polishing the visual treatment.","Image and layout work may take a moment. The preview is still in progress."],
   ];
   let busyTimer=null,busyStep=0;
@@ -48,7 +48,7 @@
     $("baselineButton").classList.toggle("active",!q);
     $("proposedButton").classList.toggle("active",!!q);
     $("proposalOverlay").hidden=!q;
-    $("previewNote").textContent=q?"Generated visual preview · not published.":"Current published sandbox page.";
+    $("previewNote").textContent=q?"Generated visual preview · not published.":"Current fictional sample page.";
     if(q){
       if(blob)URL.revokeObjectURL(blob);
       blob=null;

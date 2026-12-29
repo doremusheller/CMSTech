@@ -141,7 +141,7 @@
   }
 
   function init(){
-    $("pageCards").innerHTML=P.map(x=>'<button class=ops-page data-id="'+x[0]+'"><img src="bandsite/assets/'+x[4]+'" alt=""><span><b>'+x[2]+'</b><small>'+x[1]+' · '+x[3]+"</small></span></button>").join("");
+    $("pageCards").innerHTML=P.map(x=>'<button type="button" class="ops-page" data-id="'+E(x[0])+'" aria-pressed="false"><span><b>'+E(x[2])+'</b><small>'+E(x[3])+'</small></span></button>').join("");
     $("pageCards").onclick=e=>{const x=e.target.closest("[data-id]");if(x)select(x.dataset.id)};
     busy(false);
     select("shag");audit();

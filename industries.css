@@ -1,0 +1,32 @@
+/* Industry landing pages — CMS Tech dark/gold styling */
+.industry-hero{padding:86px 0 64px;background:radial-gradient(ellipse at 50% 10%,rgba(201,162,77,.16),transparent 65%)}
+.industry-hero h1{max-width:20ch}
+.industry-hero .subhead{max-width:74ch;font-size:clamp(16px,1.7vw,19px)}
+.industry-hero .hero-actions{justify-content:center;flex-wrap:wrap}
+.industry-small-note{color:var(--muted-2);font-size:13px;margin:17px 0 0}
+.industry-section{padding:54px 0}
+.industry-section-alt{background:linear-gradient(180deg,rgba(201,162,77,.045),rgba(255,122,26,.025))}
+.industry-section .section-intro{margin-bottom:28px}
+.industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:var(--content-max);margin:auto}
+.industry-card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:30px;min-height:215px;box-shadow:var(--shadow-md)}
+.industry-card h3{font-size:clamp(19px,2vw,24px);line-height:1.2;margin:0 0 14px}
+.industry-card p,.industry-example p,.industry-cta p{color:var(--muted);font-size:16px;line-height:1.7}
+.industry-example{max-width:var(--content-max);margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.industry-example h2,.industry-cta h2{font-size:clamp(28px,3vw,42px);line-height:1.13;margin:0 0 16px}
+.industry-example .text-link{display:inline-flex;margin-top:10px;color:var(--accent-2)}
+.industry-scenario{border:1px solid rgba(201,162,77,.23);border-radius:22px;padding:28px;background:rgba(201,162,77,.06)}
+.industry-bottom{padding-bottom:75px}
+.industry-cta{max-width:920px;margin:auto;text-align:center;border:1px solid rgba(201,162,77,.3);border-radius:26px;padding:44px 34px;background:linear-gradient(135deg,rgba(201,162,77,.09),rgba(255,122,26,.045))}
+.industry-cta p{max-width:64ch;margin:0 auto 24px}
+.industry-crosslinks{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+.industry-crosslinks a{color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.industry-crosslinks a:hover{color:var(--accent-2)}
+/* Industry selection on homepage */
+.home-industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:var(--content-max);margin:auto}
+.home-industry-card{display:flex;flex-direction:column;gap:10px;min-height:240px;padding:30px;border:1px solid rgba(201,162,77,.23);border-radius:22px;background:linear-gradient(145deg,rgba(201,162,77,.095),rgba(255,255,255,.025));box-shadow:var(--shadow-md);transition:transform .2s,border-color .2s}
+.home-industry-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.home-industry-card h3{font-size:25px;margin:0;line-height:1.2}
+.home-industry-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.home-industry-card .home-industry-link{margin-top:auto;padding-top:14px;color:var(--accent-2);font-size:14px;font-weight:700}
+@media(max-width:1100px){.industry-grid,.home-industry-grid{grid-template-columns:1fr}.industry-card,.home-industry-card{min-height:0}}
+@media(max-width:760px){.industry-hero{padding:44px 0}.industry-section{padding:36px 0}.industry-example{grid-template-columns:1fr}.industry-card,.home-industry-card{padding:24px}.industry-cta{padding:30px 23px}}

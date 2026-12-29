@@ -1,6 +1,6 @@
 (()=>{
   const W="https://gw-webops-control.doremusheller.workers.dev";
-  const P=[["shag","shag.html","Shag Fantastiq","Velvet Titan of Bass","shag-hero.svg"],["bo","bo.html","Bodacious Scraggleton XIII","Fallen royal groove sovereign","bo-hero.svg"],["luna","luna.html","Luna Voce","Amethyst Siren of Trion-6","luna-hero.svg"],["djastro","djastro.html","DJ Astrognome","Temporal turntablist","djastro-hero.svg"],["drummakaan","drummakaan.html","Drumma Kaan","Primal thunder drummer","drummakaan-hero.svg"],["gary","gary.html","Gary","Earth-born road manager","gary-hero.svg"]];
+  const P=[["shag","shag.html","Professional Services","Consulting homepage",""],["bo","bo.html","Client Intake","Lead capture and routing",""],["luna","luna.html","Nonprofit Programs","Program and impact page",""],["djastro","djastro.html","Business Operations","Automation service page",""],["drummakaan","drummakaan.html","Team Training","AI enablement page",""],["gary","gary.html","Contact & Inquiry","Business contact page",""]];
   const $=x=>document.getElementById(x);
   const E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let s=P[0],p=null,rec,blob,proposalSequence=0;
@@ -48,7 +48,7 @@
     $("baselineButton").classList.toggle("active",!q);
     $("proposedButton").classList.toggle("active",!!q);
     $("proposalOverlay").hidden=!q;
-    $("previewNote").textContent=q?"Generated visual preview · not published.":"Current fictional sample page.";
+    $("previewNote").textContent=q?"Generated visual preview · not published.":"Current fictional business sample page.";
     if(q){
       if(blob)URL.revokeObjectURL(blob);
       blob=null;
@@ -64,7 +64,7 @@
       $("overlaySummary").textContent="Visual proposal loaded — original page styling retained.";
     }else {
       $("pagePreview").removeAttribute("srcdoc");
-      $("pagePreview").src="bandsite/"+s[1]+"?v="+Date.now();
+      $("pagePreview").src="bandsite/"+s[1]+"?v=20261229b";
       $("openPage").href="bandsite/"+s[1];
       $("openPage").onclick=null;
       $("openPage").textContent="Open page ↗";
@@ -77,7 +77,7 @@
     $("workspaceTitle").textContent=s[2]+" · "+s[1];
     $("sourcePath").textContent="/gw-webops/bandsite/"+s[1];
     $("openPage").href="bandsite/"+s[1];
-    $("pageCards").querySelectorAll(".ops-page").forEach(x=>x.classList.toggle("active",x.dataset.id===s[0]));
+    $("pageCards").querySelectorAll(".ops-page").forEach(x=>{const active=x.dataset.id===s[0];x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});
     mode("current");
   }
 

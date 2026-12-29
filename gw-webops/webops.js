@@ -1,6 +1,6 @@
 (()=>{
   const W="https://gw-webops-control.doremusheller.workers.dev";
-  const P=[["shag","shag.html","Professional Services","Consulting homepage",""],["bo","bo.html","Client Intake","Lead capture and routing",""],["luna","luna.html","Nonprofit Programs","Program and impact page",""],["djastro","djastro.html","Business Operations","Automation service page",""],["drummakaan","drummakaan.html","Team Training","AI enablement page",""],["gary","gary.html","Contact & Inquiry","Business contact page",""]];
+  const P=[["shag","shag.html","Shag Fantastiq","Bass player · fictional profile",""],["bo","bo.html","Bodacious Scraggleton XIII","Guitarist · fictional profile",""],["luna","luna.html","Luna Voce","Vocalist · fictional profile",""],["djastro","djastro.html","DJ Astrognome","Turntablist · fictional profile",""],["drummakaan","drummakaan.html","Drumma Kaan","Drummer · fictional profile",""],["gary","gary.html","Gary","Road manager · fictional profile",""]];
   const $=x=>document.getElementById(x);
   const E=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let s=P[0],p=null,rec,blob,proposalSequence=0;
@@ -48,7 +48,7 @@
     $("baselineButton").classList.toggle("active",!q);
     $("proposedButton").classList.toggle("active",!!q);
     $("proposalOverlay").hidden=!q;
-    $("previewNote").textContent=q?"Generated visual preview · not published.":"Current fictional business sample page.";
+    $("previewNote").textContent=q?"Generated visual preview · not published.":"Current Ghetto Wookie fictional test page.";
     if(q){
       if(blob)URL.revokeObjectURL(blob);
       blob=null;

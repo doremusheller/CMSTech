@@ -36,38 +36,47 @@
   }
 
   function previewDocument(content){
-    // The Worker returns the actual page unchanged except for the new hero.
-    // Keep every supporting asset public and absolute inside the isolated preview.
-    return content
-      .replace(/href=["']\.\.\/webops\.css["']/i,'href="https://cmstech.ai/gw-webops/webops.css"')
-      .replace(/<head([^>]*)>/i,'<head$1><base href="https://cmstech.ai/gw-webops/bandsite/">');
+    // Use the source page's original directory for image and stylesheet URLs
+    // when rendering the Worker-generated HTML in an iframe srcdoc document.
+    if(typeof content!=="string"||!content.trim())throw Error("The preview service returned no HTML.");
+    let html=content.trim().replace(/^\`\`\`(?:html)?\s*/i,"").replace(/\s*\`\`\`$/,"");
+    if(!/<html(?:\s|>)/i.test(html)||!/<body(?:\s|>)/i.test(html))throw Error("The preview service returned an incomplete page. No preview was applied.");
+    html=html.replace(/<base\s+[^>]*>/gi,"");
+    html=html.replace(/<head([^>]*)>/i,'<head$1><base href="https://www.cmstech.ai/gw-webops/bandsite/">');
+    return html;
+  }
+
+  function workerHtml(result){
+    const value=result?.content??result?.html??result?.document;
+    if(typeof value!=="string")throw Error("The preview service did not return an HTML document. Check the Worker response.");
+    return value;
   }
 
   function mode(m){
     const q=m==="proposed"&&p&&p.target===s[0];
     $("baselineButton").classList.toggle("active",!q);
     $("proposedButton").classList.toggle("active",!!q);
-    $("proposalOverlay").hidden=!q;
-    $("previewNote").textContent=q?"Generated visual preview · not published.":"Current Ghetto Wookie fictional test page.";
+    // A full-page overlay hid the actual changed page. Keep the preview
+    // unobstructed; the small note above the frame communicates its state.
+    $("proposalOverlay").hidden=true;
+    $("previewNote").textContent=q?"PROPOSED · AI-generated change preview; not published.":"CURRENT · Original fictional test page.";
     if(q){
-      if(blob)URL.revokeObjectURL(blob);
-      blob=null;
-      // Render the generated document directly in the viewer. This avoids blob-frame
-      // restrictions that can leave the proposed preview blank in hosted environments.
+      const html=previewDocument(p.content);
+      // srcdoc takes precedence over src and resolves relative resources using
+      // the explicit base URL inserted into the proposed HTML.
       $("pagePreview").removeAttribute("src");
-      $("pagePreview").srcdoc=previewDocument(p.content);
-      // Give the full-page link its own immutable Blob URL so it always opens this exact revision.
-      const fullPageBlob=URL.createObjectURL(new Blob([previewDocument(p.content)],{type:"text/html"}));
-      $("openPage").href=fullPageBlob;
-      $("openPage").onclick=()=>setTimeout(()=>URL.revokeObjectURL(fullPageBlob),60000);
-      $("openPage").textContent="Visit proposed page ↗";
-      $("overlaySummary").textContent="Visual proposal loaded — original page styling retained.";
+      $("pagePreview").srcdoc=html;
+      if(blob)URL.revokeObjectURL(blob);
+      blob=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+      $("openPage").href=blob;
+      $("openPage").onclick=null;
+      $("openPage").textContent="Open proposed page ↗";
     }else {
       $("pagePreview").removeAttribute("srcdoc");
-      $("pagePreview").src="bandsite/"+s[1]+"?v=20261229b";
+      $("pagePreview").src="bandsite/"+s[1]+"?v=20261230a";
       $("openPage").href="bandsite/"+s[1];
       $("openPage").onclick=null;
-      $("openPage").textContent="Open page ↗";
+      $("openPage").textContent="Open original page ↗";
     }
   }
 
@@ -110,9 +119,10 @@
       const result=await api("/proposal",{target:targetAtStart[0],instruction:i,draft:iterative?p.content:null});
       // Ignore a response that belongs to a page the visitor has since left.
       if(requestId!==proposalSequence||s[0]!==targetAtStart[0]) return;
-      p={...result,target:targetAtStart[0]};
+      const html=previewDocument(workerHtml(result)); // Validate before enabling Proposed.
+      p={...result,content:html,target:targetAtStart[0]};
       $("proposalTitle").textContent=targetAtStart[2]+" · proposed revision";
-      $("proposalSummary").textContent=p.summary;
+      $("proposalSummary").textContent=p.summary||"The AI returned an HTML revision. Compare Current and Proposed below.";
       $("proposalDiff").innerHTML="<ins>Controlled text, style, section, and/or image changes applied in a temporary preview. Nothing has been published.</ins>";
       $("proposal").hidden=false;
       $("proposedButton").disabled=false;
@@ -121,7 +131,7 @@
       a.unshift({page:targetAtStart[1],state:"Controlled preview generated",instruction:i,time:new Date().toLocaleString()});
       save(a.slice(0,12));audit();
       msg(iterative?"Refined preview ready. Nothing has been published.":"Preview ready. Nothing has been published.");
-    }catch(e){msg(e.message)}finally{
+    }catch(e){msg("Preview failed: "+e.message);$("previewNote").textContent="No usable proposed page was received; original page remains visible.";}finally{
       const remaining=800-(Date.now()-started);
       if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));
       busy(false);

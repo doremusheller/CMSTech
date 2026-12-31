@@ -167,7 +167,7 @@ async function buildChangePlan({ html, instruction, apiKey }) {
     method: "POST",
     headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6-luna",
       input: [
         { role: "developer", content: [{ type: "input_text", text: "You are the controlled change planner for a public website preview. Return a minimal plan, never a rewritten page. Use replacements only for exact existing plain-text or URL substrings from the supplied source. Do not include HTML in replacements. Use css only for requested visual/style/layout changes. Use append_html only when the user explicitly asks to add an ordinary harmless page content section. Never use scripts, styles, iframes, forms, external embeds, event handlers, or external URLs. Set image_edit true only when the actual hero image must change. Preserve every unrequested part of the page exactly. Pronouns refer to the selected page subject." }] },
         { role: "user", content: [{ type: "input_text", text: `User request:\n${instruction}\n\nSelected page source:\n${html}` }] },
@@ -182,7 +182,7 @@ async function buildChangePlan({ html, instruction, apiKey }) {
 
 async function generateHeroPreview({ image, instruction, identity, apiKey }) {
   const form = new FormData();
-  form.append("model", "gpt-image-1");
+  form.append("model", "gpt-image-2.5-flare");
   form.append("image", new Blob([image.bytes], { type: image.type }), "current-hero.jpg");
   form.append("prompt", ["Edit the supplied image for a website hero preview.", identity, `Requested visual change: ${instruction}`, "Preserve the character's recognizable face, species, wardrobe, proportions, pose energy, lighting quality, and overall illustrated photographic realism unless the requested change directly conflicts with one of those details.", "Do not add words, captions, logos, frames, watermarks, or UI. Produce a polished wide hero image suitable for the same bandsite design."].join("\n"));
   form.append("size", "1536x1024");

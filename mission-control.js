@@ -248,8 +248,40 @@
     document.querySelector(".chart").classList.add("connected");
     $("signInButton").disabled = false;
     $("signInButton").textContent = "Refresh private ledger";
-    $("signInButton").onclick = () => fetchLedger(account).catch(showError);
+    $("signInButton").onclick = refreshLedger;
     render();
+  }
+
+  async function refreshLedger() {
+    const button = $("signInButton");
+    button.disabled = true;
+    button.textContent = "Refreshing private ledger…";
+    $("visibleNote").textContent = "Checking Microsoft 365 for updated expenses…";
+    try {
+      const account = graphClient.getActiveAccount() || graphClient.getAllAccounts()[0];
+      if (!account) {
+        await graphClient.loginRedirect({scopes:SCOPES});
+        return;
+      }
+      graphClient.setActiveAccount(account);
+      await fetchLedger(account);
+    } catch (error) {
+      if (error instanceof msal.InteractionRequiredAuthError ||
+          /interaction_required|consent_required|login_required/i.test(String(error?.errorCode || ""))) {
+        $("visibleNote").textContent = "Microsoft requires a fresh sign-in.";
+        try {
+          await graphClient.acquireTokenRedirect({scopes:SCOPES,account:graphClient.getActiveAccount() || graphClient.getAllAccounts()[0]});
+          return;
+        } catch (redirectError) {
+          showError(redirectError);
+        }
+      } else {
+        showError(error);
+      }
+    } finally {
+      button.disabled = false;
+      if (button.textContent === "Refreshing private ledger…") button.textContent = "Refresh private ledger";
+    }
   }
 
   function excelColumn(number) {

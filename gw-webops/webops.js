@@ -120,6 +120,10 @@
       // Ignore a response that belongs to a page the visitor has since left.
       if(requestId!==proposalSequence||s[0]!==targetAtStart[0]) return;
       const html=previewDocument(workerHtml(result)); // Validate before enabling Proposed.
+      const baselineResponse=await fetch("bandsite/"+targetAtStart[1],{cache:"no-store"});
+      if(!baselineResponse.ok)throw Error("Could not verify the original page against the proposal.");
+      const baseline=previewDocument(await baselineResponse.text());
+      if(html===baseline)throw Error("The Worker returned the original page unchanged. No proposal was applied.");
       p={...result,content:html,target:targetAtStart[0]};
       $("proposalTitle").textContent=targetAtStart[2]+" · proposed revision";
       $("proposalSummary").textContent=p.summary||"The AI returned an HTML revision. Compare Current and Proposed below.";

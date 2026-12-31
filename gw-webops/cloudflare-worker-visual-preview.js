@@ -132,6 +132,9 @@ function safePlan(plan, source) {
       throw new Error("The AI proposed an unsupported text change.");
     }
   }
+  if (!replacements.length && !css && !appendHtml && !plan.image_edit) {
+    throw new Error("The AI did not propose any edits. No unchanged preview was accepted. Try a more specific instruction.");
+  }
   return { summary: String(plan.summary || "Preview changes generated."), imageEdit: Boolean(plan.image_edit), imageInstruction: String(plan.image_instruction || "").trim(), replacements, css, appendHtml };
 }
 
@@ -143,6 +146,9 @@ function injectPreviewChanges(html, plan) {
     const footer = output.lastIndexOf("<footer");
     if (footer === -1) throw new Error("The selected page has no supported content insertion point.");
     output = output.slice(0, footer) + plan.appendHtml + output.slice(footer);
+  }
+  if (output === html && !plan.imageEdit) {
+    throw new Error("The proposed edits did not change the page HTML. Nothing was applied.");
   }
   return output;
 }
@@ -191,7 +197,7 @@ async function generateHeroPreview({ image, instruction, identity, apiKey }) {
 }
 
 function swapHero(html, dataUrl) {
-  const withImage = html.replace(/(<img[^>]*class=["'][^"']*hero-image[^"']*["'][^>]*src=["'])[^"']+(["'])/i, `$1${dataUrl}$2`);
+  const withImage = html.replace(/(<img[^>]*class=["'][^"']*hero-image[^"']*["'][^>]*src=["'])[^"']+(["'])/i, (_, before, after) => before + dataUrl + after);
   if (withImage === html) throw new Error("The visual preview could not replace the hero image.");
   return withImage.replace(/href=["']\.\.\/webops\.css["']/i, `href="${STATIC_ORIGIN}webops.css"`).replace(/<head([^>]*)>/i, `<head$1><base href="${STATIC_ORIGIN}bandsite/">`);
 }
